@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - CampusBites</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+        }
+        
+        .admin-login-container {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .admin-login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-login-header i {
+            font-size: 3rem;
+            color: #ff6b00;
+            margin-bottom: 1rem;
+        }
+        
+        .admin-login-header h2 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-login-header p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .admin-login-header .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff6b00;
+        }
+        
+        .admin-login-header .logo-text span {
+            color: #333;
+        }
+        
+        .password-input-wrapper {
+            position: relative;
+        }
+        
+        .password-input-wrapper input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            padding-right: 3rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .password-input-wrapper input:focus {
+            outline: none;
+            border-color: #ff6b00;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .toggle-password:hover {
+            color: #ff6b00;
+        }
+        
+        .admin-login-btn {
+            width: 100%;
+            padding: 0.875rem;
+            background: #ff6b00;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .admin-login-btn:hover {
+            background: #e65c00;
+        }
+        
+        .admin-login-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .back-link a {
+            color: #666;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .back-link a:hover {
+            color: #ff6b00;
+        }
+        
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding: 0.75rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .security-badge i {
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-login-page">
+        <div class="admin-login-container">
+            <div class="admin-login-header">
+                <i class="fas fa-user-shield"></i>
+                <div class="logo-text">Campus<span>Bites</span></div>
+                <h2>Admin Login</h2>
+                <p>Enter admin password to access dashboard</p>
+            </div>
+            
+            <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="admin-password" placeholder="Enter admin password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="eye-icon"></i>
+                        </button>
+                    </div>
+                    <div class="error-message" id="error-msg">
+                        <i class="fas fa-exclamation-circle"></i> Incorrect password. Please try again.
+                    </div>
+                </div>
+                
+                <button type="submit" class="admin-login-btn">
+                    <i class="fas fa-lock"></i> Access Dashboard
+                </button>
+            </form>
+            
+            <div class="security-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure Admin Access</span>
+            </div>
+            
+            <div class="back-link">
+                <a href="login.html">
+                    <i class="fas fa-arrow-left"></i> Back to User Login
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_PASSWORD = 'CampusBites123#';
+        
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            
+            const passwordInput = document.getElementById('admin-password');
+            const errorMsg = document.getElementById('error-msg');
+            const enteredPassword = passwordInput.value;
+            
+            if (enteredPassword === ADMIN_PASSWORD) {
+                // Store admin session
+                sessionStorage.setItem('adminAuthenticated', 'true');
+                // Redirect to admin dashboard
+                window.location.href = 'admin.html';
+            } else {
+                // Show error
+                errorMsg.classList.add('show');
+                passwordInput.value = '';
+                passwordInput.focus();
+                
+                // Hide error after 3 seconds
+                setTimeout(() => {
+                    errorMsg.classList.remove('show');
+                }, 3000);
+            }
+        }
+        
+        function togglePassword() {
+            const passwordInput = document.getElementById('admin-password');
+            const eyeIcon = document.getElementById('eye-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        }
+        
+        // Check if already authenticated
+        if (sessionStorage.getItem('adminAuthenticated') === 'true') {
+            window.location.href = 'admin.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - CampusBites</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-utensils"></i>
+                Campus<span>Bites</span>
+            </a>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for food, shops...">
+                <button class="search-clear" onclick="clearSearch()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="nav-icons">
+                <div class="nav-icon" id="profile-icon">
+                    <a href="login.html"><i class="fas fa-user"></i> Login</a>
+                </div>
+                <div class="nav-icon">
+                    <a href="cart.html">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span class="cart-badge" style="display: none;">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <div class="checkout-container">
+        <h2 class="section-title">Checkout <span>Order</span></h2>
+        
+        <div class="checkout-grid">
+            <div class="checkout-form">
+                <h3>Delivery Details</h3>
+                
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your full name" required>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter 10-digit phone number" required>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pickup-time">Pickup Time</label>
+                        <input type="time" id="pickup-time" required>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; flex-direction: column;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="radio" name="paymentMethod" value="online" checked style="width: auto;">
+                                <span><i class="fas fa-credit-card" style="color: var(--primary-color);"></i> Pay Online</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="radio" name="paymentMethod" value="pay_on_pickup" style="width: auto;">
+                                <span><i class="fas fa-hand-holding-usd" style="color: var(--primary-color);"></i> Pay on Pickup</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn" style="margin-top: 1.5rem;">
+                        <i class="fas fa-check-circle"></i> Place Order
+                    </button>
+                </form>
+            </div>
+            
+            <div class="order-summary" id="order-summary">
+                <!-- Order summary will be loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>About CampusBites</h4>
+                <p>Your one-stop solution for campus food ordering. Discover and order from various canteens and food corners across your campus.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#categories">Categories</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-envelope"></i> support@campusbites.com</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> +91 98765 43210</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Campus Center, Block A</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Feedback</h4>
+                <p>We'd love to hear from you! Send us your feedback to help improve our service.</p>
+                <a href="#" class="btn-secondary" style="margin-top: 1rem; display: inline-block;">Send Feedback</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CampusBites. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

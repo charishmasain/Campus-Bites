@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - CampusBites</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #ff6b00;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .error {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        button {
+            background: #ff6b00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #e65c00;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 CampusBites Test Page</h1>
+        
+        <div class="test-section">
+            <h2>1. Test User Registration & Login</h2>
+            <p>This will create a test user and login:</p>
+            <button onclick="testSignup()">Create Test User</button>
+            <button onclick="clearUsers()">Clear All Users</button>
+            <button onclick="logout()">Logout</button>
+            <div id="auth-status"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>2. Check Food Data</h2>
+            <p>View all food categories and items:</p>
+            <button onclick="showFoodData()">Show Food Data</button>
+            <div id="food-status"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>3. Quick Navigation</h2>
+            <button onclick="window.open('index.html', '_blank')">Home Page</button>
+            <button onclick="window.open('signup.html', '_blank')">Signup Page</button>
+            <button onclick="window.open('login.html', '_blank')">Login Page</button>
+            <button onclick="window.open('meals.html', '_blank')">Meals Page</button>
+            <button onclick="window.open('breakfast.html', '_blank')">Breakfast Page</button>
+            <button onclick="window.open('snacks.html', '_blank')">Snacks Page</button>
+            <button onclick="window.open('cart.html', '_blank')">Cart Page</button>
+        </div>
+
+        <div id="output"></div>
+    </div>
+
+    <script>
+        // Load script.js to get access to all functions
+        const script = document.createElement('script');
+        script.src = 'script.js';
+        script.onload = function() {
+            console.log('Script loaded');
+            checkAuthStatus();
+        };
+        document.head.appendChild(script);
+
+        function testSignup() {
+            const result = Auth.signup('Test User', 'test@campusbites.com', 'test123');
+            if (result.success) {
+                Auth.login({ name: 'Test User', email: 'test@campusbites.com' });
+                document.getElementById('auth-status').innerHTML = '<p class="success">✅ Test user created and logged in successfully!</p>';
+                checkAuthStatus();
+            } else {
+                document.getElementById('auth-status').innerHTML = '<p class="error">❌ ' + result.message + '</p>';
+            }
+        }
+
+        function clearUsers() {
+            localStorage.removeItem('campusbites_users');
+            localStorage.removeItem('campusbites_user');
+            document.getElementById('auth-status').innerHTML = '<p class="success">✅ All users cleared!</p>';
+            checkAuthStatus();
+        }
+
+        function logout() {
+            Auth.logout();
+            document.getElementById('auth-status').innerHTML = '<p class="success">✅ Logged out!</p>';
+            checkAuthStatus();
+        }
+
+        function checkAuthStatus() {
+            const user = Auth.getUser();
+            const users = JSON.parse(localStorage.getItem('campusbites_users') || '[]');
+            let html = '<p><strong>Current User:</strong> ' + (user ? user.name + ' (' + user.email + ')' : 'Not logged in') + '</p>';
+            html += '<p><strong>Registered Users:</strong> ' + users.length + '</p>';
+            if (users.length > 0) {
+                html += '<pre>' + JSON.stringify(users, null, 2) + '</pre>';
+            }
+            document.getElementById('auth-status').innerHTML += html;
+        }
+
+        function showFoodData() {
+            const foodData = {
+                meals: ['Veg Meals', 'Chicken Biryani', 'Veg Fried Rice', 'Paneer Curry', 'Naan', 'Butter Chicken'],
+                breakfast: ['Idli', 'Dosa', 'Poori', 'Paratha'],
+                snacks: ['Burger', 'Pizza Slice', 'Sandwich', 'French Fries', 'Roll'],
+                beverages: ['Cold Coffee', 'Fresh Juice', 'Milkshake', 'Soft Drink'],
+                desserts: ['Chocolate Cake', 'Ice Cream', 'Gulab Jamun', 'Brownie'],
+                tea: ['Lemon Tea', 'Masala Chai', 'Green Tea', 'Iced Tea']
+            };
+
+            let html = '<h3>📊 Food Data Summary:</h3>';
+            for (const [category, items] of Object.entries(foodData)) {
+                html += `<p><strong>${category}:</strong> ${items.length} items - ${items.join(', ')}</p>`;
+            }
+            document.getElementById('food-status').innerHTML = html;
+        }
+    </script>
+</body>
+</html>

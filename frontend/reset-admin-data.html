@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Admin Data - CampusBites</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 5px;
+            width: 100%;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(17, 153, 142, 0.4);
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(235, 51, 73, 0.4);
+        }
+        .status {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f5f5f5;
+            display: none;
+        }
+        .status.show {
+            display: block;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .status h3 {
+            margin-bottom: 10px;
+        }
+        .status ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .status li {
+            padding: 5px 0;
+        }
+        .status li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Reset Admin Data</h1>
+        <p class="subtitle">Clear localStorage and reload dummy data for the admin panel</p>
+
+        <button class="btn btn-primary" onclick="loadDummyOrders()">
+            📦 Load 5 Dummy Orders
+        </button>
+
+        <button class="btn btn-success" onclick="loadAllSampleData()">
+            📊 Load All Sample Data (Food + Orders)
+        </button>
+
+        <button class="btn btn-danger" onclick="clearAllData()">
+            🗑️ Clear All Admin Data
+        </button>
+
+        <div id="status" class="status"></div>
+
+        <a href="admin.html" class="back-link">← Back to Admin Panel</a>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        function loadDummyOrders() {
+            // Clear existing orders
+            localStorage.removeItem('admin_orders');
+            
+            // Reload with dummy orders
+            location.reload();
+        }
+
+        function loadAllSampleData() {
+            // Clear all data
+            localStorage.removeItem('admin_food_items');
+            localStorage.removeItem('admin_shops');
+            localStorage.removeItem('admin_orders');
+            localStorage.removeItem('admin_offers');
+            
+            // Reload to initialize with sample data
+            location.reload();
+        }
+
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear all admin data?')) {
+                localStorage.removeItem('admin_food_items');
+                localStorage.removeItem('admin_shops');
+                localStorage.removeItem('admin_orders');
+                localStorage.removeItem('admin_offers');
+                
+                showStatus('All data cleared! Refresh the page to reload dummy data.', 'info');
+            }
+        }
+
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.className = `status ${type} show`;
+            status.innerHTML = `<h3>${type === 'success' ? '✅ Success!' : 'ℹ️ Info'}</h3><p>${message}</p>`;
+        }
+
+        // Check if orders were loaded
+        window.addEventListener('DOMContentLoaded', function() {
+            const orders = JSON.parse(localStorage.getItem('admin_orders') || '[]');
+            if (orders.length > 0) {
+                showStatus(`✅ Successfully loaded ${orders.length} dummy orders! Go to <a href="admin.html">Admin Panel</a> to view them.`, 'success');
+            }
+        });
+    </script>
+</body>
+</html>
